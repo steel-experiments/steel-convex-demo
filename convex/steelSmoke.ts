@@ -1,6 +1,6 @@
 import { action } from "./_generated/server";
 import { components } from "./_generated/api";
-import { SteelComponent } from "steel-convex-component";
+import { SteelComponent } from "@steel-dev/convex";
 import { v } from "convex/values";
 
 const steel = new SteelComponent(components.steel, {

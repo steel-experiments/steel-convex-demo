@@ -1,8 +1,10 @@
 # steel-convex-demo
 
 Minimal working demo for integrating
-[`steel-convex-component`](https://github.com/steel-experiments/steel-convex-component)
+[`@steel-dev/convex`](https://www.npmjs.com/package/@steel-dev/convex)
 into a Convex app and verifying the session lifecycle end-to-end.
+
+Source repo: [`steel-dev/steel-convex`](https://github.com/steel-dev/steel-convex)
 
 ## What this demo proves
 
@@ -24,7 +26,6 @@ the integration is working.
 - `convex/convex.config.ts`: Mounts the Steel Convex component.
 - `convex/steelSmoke.ts`: Smoke action that executes create -> refresh -> release.
 - `convex/schema.ts`: Minimal root Convex schema required for deployment.
-- `scripts/ensure-steel-component-built.mjs`: Postinstall compatibility step for GitHub tag installs.
 
 ## Prerequisites
 
@@ -40,13 +41,10 @@ Install dependencies:
 npm install
 ```
 
-Notes:
+Published package:
 
-- The component is installed from GitHub tag:
-  `github:steel-experiments/steel-convex-component#v0.2.0`
-- `postinstall` runs `scripts/ensure-steel-component-built.mjs` to:
-  1. build `steel-convex-component` if `dist/` is missing
-  2. patch a default schema export when needed for local Convex compatibility
+- npm: `@steel-dev/convex`
+- GitHub: `https://github.com/steel-dev/steel-convex`
 
 ## Run locally
 
@@ -143,5 +141,5 @@ Expected result includes:
 
 `Schema file missing default export` during local push:
 
-- Cause: compatibility mismatch from GitHub-tag component artifact.
-- Fix: keep the postinstall script enabled (already configured).
+- Cause: stale local install or generated artifacts from an older package version.
+- Fix: remove `node_modules`, reinstall, and run `npx convex dev` again.

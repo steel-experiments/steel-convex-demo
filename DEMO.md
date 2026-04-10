@@ -1,28 +1,35 @@
-Yes. Fastest live test flow:
+# Live Test Flow
 
-1. Install this package in your Convex app.
-- Since npm publish is blocked right now, use GitHub tag:
+Use this flow to verify `@steel-dev/convex` in a fresh or existing Convex app.
+
+- Package: [`@steel-dev/convex`](https://www.npmjs.com/package/@steel-dev/convex)
+- Repo: [`steel-dev/steel-convex`](https://github.com/steel-dev/steel-convex)
+
+## 1. Install
+
 ```bash
-npm i github:steel-experiments/steel-convex-component#v0.2.0
+npm i @steel-dev/convex
 ```
 
-2. Wire the component in your Convex app config (same pattern as [convex.config.ts](/home/agent/steel-convex-component/example/convex/convex.config.ts)).
+## 2. Mount the component
+
 ```ts
 import { defineApp } from "convex/server";
-import steel from "steel-convex-component/convex.config";
+import steel from "@steel-dev/convex/convex.config";
 
 const app = defineApp();
 app.use(steel);
 export default app;
 ```
 
-3. Add a smoke action (same pattern as [steelExample.ts](/home/agent/steel-convex-component/example/convex/steelExample.ts)).
+## 3. Add a smoke action
+
 ```ts
 // convex/steelSmoke.ts
 import { action } from "./_generated/server";
 import { v } from "convex/values";
-import { components } from "./_generated/server";
-import { SteelComponent } from "steel-convex-component";
+import { components } from "./_generated/api";
+import { SteelComponent } from "@steel-dev/convex";
 
 const steel = new SteelComponent(components.steel, {
   STEEL_API_KEY: process.env.STEEL_API_KEY,
@@ -51,17 +58,17 @@ export const run = action({
 });
 ```
 
-4. Set env + run.
+## 4. Set env and run
+
 ```bash
 npx convex dev
 npx convex env set STEEL_API_KEY <your_steel_key>
 npx convex run steelSmoke:run '{"ownerId":"tenant-live-1"}'
 ```
 
-5. Verify cache data.
+## 5. Verify repeat calls
+
 ```bash
 npx convex run steelSmoke:run '{"ownerId":"tenant-live-1"}'
 # or call your own query using steel.sessions.list/getByExternalId
 ```
-
-If you want, I can give you a second smoke action that exercises `sessionFiles`, `captchas`, `profiles`, `credentials`, `extensions`, `files`, and `topLevel` too.
